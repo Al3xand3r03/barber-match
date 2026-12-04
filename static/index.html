@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barber Match</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="logo">Barber Match</span>
+      <span id="status" class="status"></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Find the barber who has already done your cut.</h1>
+      <p>Upload a photo of the haircut you want or describe it. We compare it with real work from Boston barbers and rank the closest matches.</p>
+    </section>
+
+    <!-- Step 1: photo or description -->
+    <section class="card" id="step-input">
+      <h2><span class="num">1</span> Your cut</h2>
+      <form id="input-form">
+        <div class="input-grid">
+          <label class="drop" id="drop">
+            <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden>
+            <img id="preview" alt="" hidden>
+            <span id="drop-text"><strong>Upload a photo</strong><br>of the cut you want<br><small>JPG, PNG or WEBP, up to 8 MB. Not saved.</small></span>
+          </label>
+          <div class="fields">
+            <label for="description">Or describe it</label>
+            <textarea id="description" rows="4" placeholder="e.g. mid skin fade with a short textured top, C cup, beard lined up"></textarea>
+            <label for="texture">Your hair texture <small>(optional, helps if the photo isn't your hair)</small></label>
+            <select id="texture">
+              <option value="">Use the photo / description</option>
+              <option>Straight</option><option>Wavy</option><option>Curly</option>
+              <option>Coarse / coily</option><option>Straight / wavy</option><option>Wavy / curly</option>
+            </select>
+            <div class="row">
+              <button type="submit" id="find-btn">Find my barber</button>
+              <button type="button" id="clear-photo" class="ghost" hidden>Remove photo</button>
+            </div>
+          </div>
+        </div>
+        <p id="input-msg" class="msg" hidden></p>
+      </form>
+    </section>
+
+    <!-- Step 2: derived attributes, editable -->
+    <section class="card" id="step-attrs" hidden>
+      <h2><span class="num">2</span> We read your cut as</h2>
+      <p id="summary" class="summary"></p>
+      <form id="attr-form" class="attr-grid">
+        <label>Fade<input name="fade" list="dl-fade" autocomplete="off"></label>
+        <label>Top / Style<input name="style" list="dl-style" autocomplete="off"></label>
+        <label>Texture<input name="texture" list="dl-texture" autocomplete="off"></label>
+        <label>Lineup<input name="lineup" list="dl-lineup" autocomplete="off"></label>
+        <label>Beard<input name="beard" list="dl-beard" autocomplete="off"></label>
+        <div class="row end">
+          <span class="hint">Edit anything that's off, or clear a field you don't care about.</span>
+          <button type="submit">Update matches</button>
+        </div>
+      </form>
+      <p id="attr-msg" class="msg" hidden></p>
+      <div id="datalists"></div>
+    </section>
+
+    <!-- Step 3: results -->
+    <section id="step-results" hidden>
+      <h2 class="section-title"><span class="num">3</span> Your matches</h2>
+      <p id="results-msg" class="msg" hidden></p>
+      <h3 class="sub">Top barbers for this cut</h3>
+      <div id="top-barbers" class="barbers"></div>
+      <h3 class="sub">Matching haircuts</h3>
+      <div id="feed" class="feed"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">MKTG 4604 · Value Generation Project demo · Barber data collected from public portfolios</footer>
+  <script src="app.js"></script>
+</body>
+</html>

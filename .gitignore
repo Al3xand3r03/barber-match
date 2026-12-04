@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+
+# Source spreadsheet is ~180 MB (over GitHub's 100 MB limit); keep it local
+data/*.xlsx
