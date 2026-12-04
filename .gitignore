@@ -8,3 +8,8 @@ venv/
 
 # Source spreadsheet is ~180 MB (over GitHub's 100 MB limit); keep it local
 data/*.xlsx
+
+# Local app data: database, trace log and uploaded photos
+data/app.db*
+logs/
+static/uploads/

@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body><div class="fig" id="fig">
+<h1><b>Figure 2 ·</b> System architecture, as built</h1>
+<p class="sub">Each service is one module from Figure 1. Rules are Python code, model steps are Gemini calls, person steps are screens.</p>
+<div class="tier">
+ <div class="card dark"><div class="k">BROWSER</div><div class="t">Web app</div><div class="d">Plain HTML/CSS/JavaScript: search, decision trail, feed and Leaflet map, booking, My appointments, barber dashboard (screens S1–S5)</div></div>
+ <div class="card"><div class="k">SERVER</div><div class="t">Flask API (app.py)</div><div class="d">Checks the demo sign-in on every booking, note and reliability request; validates uploads (type, 8 MB); calls the services in the request</div></div>
+ <div class="card"><div class="k">BACKGROUND</div><div class="t">Reminder thread</div><div class="d">Every 30 s: delivers due reminders to the inbox; tops up two weeks of sample availability daily. No job queue</div></div>
+</div>
+<div class="down">↓ each request calls the services it needs ↓</div>
+<div class="mods">
+ <div class="card"><div class="k">M1 · PERSON</div><div class="t">Profile service</div><div class="d">services/barbers.py · price, service, slots, validation</div></div>
+ <div class="card"><div class="k">M2 · RULE</div><div class="t">Import stand-in</div><div class="d">services/barbers.py · selected files become drafts</div></div>
+ <div class="card"><div class="k">M3 · MODEL</div><div class="t">Post tagger</div><div class="d">Gemini prompt + Haircut Terms; vocabulary check; 0.7 threshold</div></div>
+ <div class="card"><div class="k">M4 · MODEL</div><div class="t">Face scan</div><div class="d">services/advisor.py · Gemini vision; identity/looks guard first</div></div>
+ <div class="card"><div class="k">M5 · MODEL</div><div class="t">Advisor (read the cut)</div><div class="d">Gemini JSON output · fallback: keyword parser (matcher/fallback.py)</div></div>
+ <div class="card"><div class="k">M6 · RULE</div><div class="t">Filter service</div><div class="d">services/search.py · budget, distance, open time, hair type</div></div>
+ <div class="card"><div class="k">M7 · RULE</div><div class="t">Score and rank</div><div class="d">matcher/score.py + search.py · weighted fields, outcomes, distance; fallback order</div></div>
+ <div class="card"><div class="k">M8 · RULE</div><div class="t">Booking service</div><div class="d">services/booking.py · SQLite slot hold, demo checkout, .ics, reminders</div></div>
+ <div class="card"><div class="k">M9 · RULE</div><div class="t">Feedback and history</div><div class="d">services/feedback.py · reviews, private notes, attendance, reliability</div></div>
+ <div class="card"><div class="k">M10 · MODEL</div><div class="t">Next-cut suggester</div><div class="d">Gemini picks one post from a candidate list; fails: show nothing</div></div>
+</div>
+<div class="down">↓ shared resources ↓</div>
+<div class="tier">
+ <div class="card shared"><div class="t">Gemini REST API</div><div class="d">Used by M3, M4, M5, M10 · model in .env · retries a 503 twice · photos sent in memory, never stored</div></div>
+ <div class="card shared"><div class="t">SQLite (data/app.db)</div><div class="d">Barbers, posts, slots, bookings, reminders, reviews, notes, attendance, searches</div></div>
+ <div class="card shared"><div class="t">Dataset files</div><div class="d">haircuts.json, barbers.json, 140 photos, built from the team spreadsheet (Haircut Terms, Shop Info)</div></div>
+ <div class="card shared"><div class="t">Trace</div><div class="d">logs/trace.jsonl (every request and fallback, no images or note text) + TRACE.md</div></div>
+ <div class="card shared"><div class="t">OpenStreetMap</div><div class="d">Map tiles (Leaflet); Nominatim geocoded the Shop Info addresses once</div></div>
+</div>
+</div></body></html>

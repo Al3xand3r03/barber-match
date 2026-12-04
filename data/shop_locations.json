@@ -1,0 +1,50 @@
+{
+  "1437 Tremont St, Boston, MA 02120": {
+    "lat": 42.33258,
+    "lng": -71.10031
+  },
+  "1596 Tremont St, Boston, MA 02120": {
+    "lat": 42.33353,
+    "lng": -71.10315
+  },
+  "288 Columbus Ave, Boston, MA 02116": {
+    "lat": 42.34677,
+    "lng": -71.07379
+  },
+  "3209 Washington St, Jamaica Plain, MA 02130": {
+    "lat": 42.31221,
+    "lng": -71.10196
+  },
+  "333 Huntington Ave, Boston, MA 02115": {
+    "lat": 42.34022,
+    "lng": -71.0888
+  },
+  "383 Blue Hill Ave, Boston, MA 02121": {
+    "lat": 42.3117,
+    "lng": -71.08113
+  },
+  "401 South Ave, Whitman, MA": {
+    "lat": 42.08328,
+    "lng": -70.9231
+  },
+  "500 Liberty St, Hanson, MA": {
+    "lat": 42.06545,
+    "lng": -70.86875
+  },
+  "536 Columbus Ave, Boston, MA 02118": {
+    "lat": 42.34167,
+    "lng": -71.08017
+  },
+  "603 Tremont St, Boston, MA 02118": {
+    "lat": 42.34318,
+    "lng": -71.07358
+  },
+  "8 Hyde Park Ave, Jamaica Plain, MA 02130": {
+    "lat": 42.29968,
+    "lng": -71.11354
+  },
+  "92 Van Ness St, Boston, MA 02215": {
+    "lat": 42.34482,
+    "lng": -71.09981
+  }
+}

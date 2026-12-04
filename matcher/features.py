@@ -96,7 +96,7 @@ def parse_texture(text):
     scale = []
     if "straight" in t:
         scale.append(0.0)
-    if "wav" in t:
+    if re.search(r"\bwavy\b", t):  # "Coarse / coily (waves)" is coily hair styled in waves, not wavy hair
         scale.append(1.0)
     if "curl" in t:
         scale.append(2.0)

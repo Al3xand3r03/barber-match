@@ -4,20 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Barber Match</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f5f4a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <div class="wrap">
       <span class="logo">Barber Match</span>
-      <span id="status" class="status"></span>
+      <nav id="nav">
+        <button class="tab active" data-view="find">Find a cut</button>
+        <button class="tab" data-view="appointments" hidden>My appointments <span id="unread" class="dot" hidden></span></button>
+        <button class="tab" data-view="dashboard" hidden>Barber dashboard</button>
+      </nav>
+      <label class="account">
+        <span>Demo sign-in</span>
+        <select id="account"><option value="">Browsing (not signed in)</option></select>
+      </label>
     </div>
   </header>
+  <div id="status" class="statusbar wrap"></div>
 
-  <main class="wrap">
+  <!-- ================= Find a cut ================= -->
+  <main class="wrap view" id="view-find">
     <section class="hero">
       <h1>Find the barber who has already done your cut.</h1>
-      <p>Upload a photo of the haircut you want or describe it. We compare it with real work from Boston barbers and rank the closest matches.</p>
+      <p>Upload a photo of the haircut you want or describe it. We compare it with real work from Boston barbers, filter by your budget, area and time, and you book from the post you like.</p>
     </section>
 
     <!-- Step 1: photo or description -->
@@ -32,7 +44,7 @@
           </label>
           <div class="fields">
             <label for="description">Or describe it</label>
-            <textarea id="description" rows="4" placeholder="e.g. mid skin fade with a short textured top, C cup, beard lined up"></textarea>
+            <textarea id="description" rows="3" placeholder="e.g. mid skin fade with a short textured top, C cup, beard lined up"></textarea>
             <label for="texture">Your hair texture <small>(optional, helps if the photo isn't your hair)</small></label>
             <select id="texture">
               <option value="">Use the photo / description</option>
@@ -42,17 +54,33 @@
             <div class="row">
               <button type="submit" id="find-btn">Find my barber</button>
               <button type="button" id="clear-photo" class="ghost" hidden>Remove photo</button>
+              <button type="button" id="open-scan" class="link">Not sure what to get? Try the haircut scan</button>
             </div>
           </div>
         </div>
         <p id="input-msg" class="msg" hidden></p>
       </form>
+
+      <!-- M4 haircut scan (optional, suggestions only) -->
+      <div id="scan" class="scan" hidden>
+        <h3>Haircut scan <span class="badge">Suggestions</span></h3>
+        <p class="hint">Take or upload a photo of your face and hair and we'll suggest cuts that suit your face shape and hair. The photo is used once and never saved, and we never rate looks. You can skip this anytime.</p>
+        <div class="row wrap-row">
+          <input type="file" id="scan-photo" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="user">
+          <input type="text" id="scan-note" placeholder="Anything to add? e.g. something low-maintenance" maxlength="300">
+          <button type="button" id="scan-btn">Get suggestions</button>
+          <button type="button" id="scan-skip" class="ghost">Skip</button>
+        </div>
+        <p id="scan-msg" class="msg" hidden></p>
+        <div id="scan-results" class="suggestions"></div>
+      </div>
     </section>
 
     <!-- Step 2: derived attributes, editable -->
     <section class="card" id="step-attrs" hidden>
       <h2><span class="num">2</span> We read your cut as</h2>
       <p id="summary" class="summary"></p>
+      <div id="clarify" hidden></div>
       <form id="attr-form" class="attr-grid">
         <label>Fade<input name="fade" list="dl-fade" autocomplete="off"></label>
         <label>Top / Style<input name="style" list="dl-style" autocomplete="off"></label>
@@ -68,18 +96,144 @@
       <div id="datalists"></div>
     </section>
 
-    <!-- Step 3: results -->
+    <!-- Hard filters (M6) -->
+    <section class="card" id="step-filters" hidden>
+      <h2><span class="num">3</span> Budget, area and time</h2>
+      <form id="filter-form" class="filter-grid">
+        <label>Max price
+          <select name="max_price">
+            <option value="">Any price</option><option value="35">$35</option><option value="40">$40</option>
+            <option value="45">$45</option><option value="50">$50</option><option value="60">$60</option>
+            <option value="85">$85</option>
+          </select>
+        </label>
+        <label>From
+          <select name="origin" id="origin"></select>
+        </label>
+        <label>Within
+          <select name="radius_mi">
+            <option value="">Any distance</option><option value="1">1 mi</option><option value="2">2 mi</option>
+            <option value="3">3 mi</option><option value="5">5 mi</option><option value="10">10 mi</option>
+          </select>
+        </label>
+        <label>Day
+          <select name="day">
+            <option value="any">Any day (next 7)</option><option value="today">Today</option>
+            <option value="tomorrow">Tomorrow</option><option value="weekend">This weekend</option>
+          </select>
+        </label>
+        <label>After
+          <select name="after"><option value="">Any time</option></select>
+        </label>
+        <label>Before
+          <select name="before"><option value="">Any time</option></select>
+        </label>
+        <label class="check"><input type="checkbox" name="hair_type_only"> Only show work on my hair type</label>
+      </form>
+      <p class="hint">Prices are the listed prices on each shop's booking page (Shop Info). Open times are sample availability for the demo.</p>
+    </section>
+
+    <!-- Step 4: results -->
     <section id="step-results" hidden>
-      <h2 class="section-title"><span class="num">3</span> Your matches</h2>
+      <div class="results-head">
+        <h2 class="section-title"><span class="num">4</span> Your matches</h2>
+        <div class="toggle" id="view-toggle">
+          <button class="on" data-mode="feed">Feed</button><button data-mode="map">Map</button>
+        </div>
+      </div>
+      <details id="trail" class="trail" open hidden>
+        <summary>How this result was decided</summary>
+        <ol id="trail-steps"></ol>
+      </details>
       <p id="results-msg" class="msg" hidden></p>
+      <div id="widen" class="row wrap-row" hidden></div>
       <h3 class="sub">Top barbers for this cut</h3>
       <div id="top-barbers" class="barbers"></div>
-      <h3 class="sub">Matching haircuts</h3>
+      <div id="map" class="map" hidden></div>
+      <h3 class="sub" id="feed-title">Matching haircuts</h3>
       <div id="feed" class="feed"></div>
     </section>
   </main>
 
-  <footer class="wrap foot">MKTG 4604 · Value Generation Project demo · Barber data collected from public portfolios</footer>
+  <!-- ================= My appointments (customer) ================= -->
+  <main class="wrap view" id="view-appointments" hidden>
+    <section class="hero"><h1>My appointments</h1></section>
+    <section class="card">
+      <div class="row between wrap-row">
+        <label class="check"><input type="checkbox" id="reminders-on"> Send me reminders 24 hours and 2 hours before</label>
+        <span id="my-reliability" class="hint"></span>
+      </div>
+      <div id="inbox"></div>
+    </section>
+    <div id="my-bookings"></div>
+  </main>
+
+  <!-- ================= Barber dashboard ================= -->
+  <main class="wrap view" id="view-dashboard" hidden>
+    <section class="hero"><h1 id="dash-title">Barber dashboard</h1><p id="dash-sub"></p></section>
+    <div id="metrics" class="metrics"></div>
+
+    <section class="card">
+      <h2>Upcoming and recent appointments</h2>
+      <div id="dash-bookings"></div>
+      <p class="hint">Reliability shows attendance only (showed up, on time) and is visible to barbers. A customer with no record has no data, not a penalty. <a id="csv-link" href="/api/barber/bookings.csv">Export bookings (CSV)</a></p>
+    </section>
+
+    <section class="card">
+      <h2>Your work</h2>
+      <div class="row wrap-row">
+        <label class="upload">Upload haircut photos
+          <input type="file" id="post-upload" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+        <label class="upload ghost">Import from Instagram (demo)
+          <input type="file" id="post-import" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+        <span class="hint">Uploads are tagged by AI; anything under 70% confidence waits for you to confirm. Imports stand in for the photos you authorize from Instagram: each one stays a draft until you approve it.</span>
+      </div>
+      <p id="post-msg" class="msg" hidden></p>
+      <h3 class="sub">Drafts to review</h3>
+      <div id="drafts" class="drafts"></div>
+      <h3 class="sub">Live posts</h3>
+      <div id="live-posts" class="thumbs"></div>
+    </section>
+
+    <section class="card two-col">
+      <div>
+        <h2>Profile</h2>
+        <form id="profile-form" class="stack">
+          <label>Service<input name="service" maxlength="120"></label>
+          <label>Price ($)<input name="price" type="number" min="5" max="500" step="1"></label>
+          <label>Length (minutes)<input name="minutes" type="number" min="10" max="240" step="5"></label>
+          <button type="submit">Save profile</button>
+          <p id="profile-msg" class="msg" hidden></p>
+        </form>
+        <p id="profile-meta" class="hint"></p>
+      </div>
+      <div>
+        <h2>Availability</h2>
+        <form id="slot-form" class="row wrap-row">
+          <input type="datetime-local" name="start" step="900" required>
+          <button type="submit">Add slot</button>
+        </form>
+        <p id="slot-msg" class="msg" hidden></p>
+        <div id="slots" class="slots-list"></div>
+      </div>
+    </section>
+
+    <section class="card two-col">
+      <div><h2>Public reviews</h2><div id="dash-reviews"></div></div>
+      <div><h2>Private notes to you</h2><p class="hint">Only you and the customer who wrote a note can see it.</p><div id="dash-notes"></div></div>
+    </section>
+  </main>
+
+  <!-- ================= Modal ================= -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <button class="close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="wrap foot">MKTG 4604 · Value Generation Project demo · Barber work and prices collected from public portfolios and booking pages · Availability and payments are simulated</footer>
+  <script src="vendor/leaflet/leaflet.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

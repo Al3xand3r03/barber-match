@@ -9,7 +9,8 @@
     "style": "Braids",
     "texture": "Braids",
     "lineup": "Front, no C cup",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "in-the-cut-boston-mrbarba"
   },
   {
     "id": "in-the-cut-boston-mrbarba-2",
@@ -21,7 +22,8 @@
     "style": "Comb over",
     "texture": "Straight / wavy",
     "lineup": "C cup",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "in-the-cut-boston-mrbarba"
   },
   {
     "id": "in-the-cut-boston-mrbarba-3",
@@ -33,7 +35,8 @@
     "style": "Buzz cut",
     "texture": "Buzz cut (curly)",
     "lineup": "Front, no C cup",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "in-the-cut-boston-mrbarba"
   },
   {
     "id": "in-the-cut-boston-mrbarba-4",
@@ -45,7 +48,8 @@
     "style": "Medium-short textured top",
     "texture": "Textured",
     "lineup": "Back, C cup",
-    "beard": "Beard, no fade / lineup"
+    "beard": "Beard, no fade / lineup",
+    "barber_id": "in-the-cut-boston-mrbarba"
   },
   {
     "id": "in-the-cut-boston-bamban-garcia-1",
@@ -57,7 +61,8 @@
     "style": "Short comb over",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "in-the-cut-boston-bamban-garcia"
   },
   {
     "id": "in-the-cut-boston-bamban-garcia-2",
@@ -69,7 +74,8 @@
     "style": "Afro, short sides",
     "texture": "Curly",
     "lineup": "Front, C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "in-the-cut-boston-bamban-garcia"
   },
   {
     "id": "in-the-cut-boston-bamban-garcia-3",
@@ -81,7 +87,8 @@
     "style": "Short top",
     "texture": "Straight",
     "lineup": "All around",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "in-the-cut-boston-bamban-garcia"
   },
   {
     "id": "in-the-cut-boston-bamban-garcia-4",
@@ -93,7 +100,8 @@
     "style": "Curly top",
     "texture": "Curly",
     "lineup": "Front, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "in-the-cut-boston-bamban-garcia"
   },
   {
     "id": "in-the-cut-boston-angel-melo-1",
@@ -105,7 +113,8 @@
     "style": "Braids",
     "texture": "Braids",
     "lineup": "Front, C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "in-the-cut-boston-angel-melo"
   },
   {
     "id": "in-the-cut-boston-angel-melo-2",
@@ -117,7 +126,8 @@
     "style": "Wave cut",
     "texture": "Wavy",
     "lineup": "Front, no C cup",
-    "beard": "Beard, no fade"
+    "beard": "Beard, no fade",
+    "barber_id": "in-the-cut-boston-angel-melo"
   },
   {
     "id": "in-the-cut-boston-angel-melo-3",
@@ -129,7 +139,8 @@
     "style": "Short comb over",
     "texture": "Straight",
     "lineup": "Front, no C cup",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "in-the-cut-boston-angel-melo"
   },
   {
     "id": "in-the-cut-boston-angel-melo-4",
@@ -141,7 +152,8 @@
     "style": "Curly top",
     "texture": "Curly",
     "lineup": "Front, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "in-the-cut-boston-angel-melo"
   },
   {
     "id": "in-the-cut-boston-angel-melo-5",
@@ -153,7 +165,8 @@
     "style": "Wave cut",
     "texture": "Wavy",
     "lineup": "Front, C cup",
-    "beard": "Fade"
+    "beard": "Fade",
+    "barber_id": "in-the-cut-boston-angel-melo"
   },
   {
     "id": "in-the-cut-boston-angel-melo-6",
@@ -165,7 +178,8 @@
     "style": "Wave cut",
     "texture": "Wavy",
     "lineup": "Front, no C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "in-the-cut-boston-angel-melo"
   },
   {
     "id": "in-the-cut-boston-angel-melo-7",
@@ -177,7 +191,8 @@
     "style": "Wave cut, design",
     "texture": "Wavy",
     "lineup": "Front, C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "in-the-cut-boston-angel-melo"
   },
   {
     "id": "in-the-cut-boston-angel-melo-8",
@@ -189,7 +204,8 @@
     "style": "Short tight slick back",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "in-the-cut-boston-angel-melo"
   },
   {
     "id": "z-barbershop-1",
@@ -201,7 +217,8 @@
     "style": "Slick back",
     "texture": "Straight",
     "lineup": "No C cup",
-    "beard": "Beard, no lineup"
+    "beard": "Beard, no lineup",
+    "barber_id": "z-barbershop"
   },
   {
     "id": "z-barbershop-2",
@@ -213,7 +230,8 @@
     "style": "Short top",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "z-barbershop"
   },
   {
     "id": "z-barbershop-3",
@@ -225,7 +243,8 @@
     "style": "Buzz cut",
     "texture": "Straight",
     "lineup": "None",
-    "beard": "Beard, no fade / lineup"
+    "beard": "Beard, no fade / lineup",
+    "barber_id": "z-barbershop"
   },
   {
     "id": "z-barbershop-4",
@@ -237,7 +256,8 @@
     "style": "Short comb over",
     "texture": "Straight",
     "lineup": "Sides",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "z-barbershop"
   },
   {
     "id": "z-barbershop-5",
@@ -249,7 +269,8 @@
     "style": "Textured fringe",
     "texture": "Textured",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "z-barbershop"
   },
   {
     "id": "z-barbershop-6",
@@ -261,7 +282,8 @@
     "style": "Comb over, messy top",
     "texture": "Straight",
     "lineup": "No C cup",
-    "beard": "Beard, no fade / lineup"
+    "beard": "Beard, no fade / lineup",
+    "barber_id": "z-barbershop"
   },
   {
     "id": "z-barbershop-7",
@@ -273,235 +295,255 @@
     "style": "Short curly top",
     "texture": "Curly",
     "lineup": "Front, C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "z-barbershop"
   },
   {
-    "id": "sully-s-barbershop-1",
-    "shop": "Sully's Barbershop",
+    "id": "sully-s-barber-styling-1",
+    "shop": "Sully's Barber & Styling",
     "barber": null,
     "photo_number": 1,
-    "photo_url": "/photos/sully-s-barbershop-1.jpg",
+    "photo_url": "/photos/sully-s-barber-styling-1.jpg",
     "fade": "Light taper",
     "style": "Short curly top, tight sides (women's)",
     "texture": "Curly",
     "lineup": "Natural",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "sully-s-barber-styling"
   },
   {
-    "id": "sully-s-barbershop-2",
-    "shop": "Sully's Barbershop",
+    "id": "sully-s-barber-styling-2",
+    "shop": "Sully's Barber & Styling",
     "barber": null,
     "photo_number": 2,
-    "photo_url": "/photos/sully-s-barbershop-2.jpg",
+    "photo_url": "/photos/sully-s-barber-styling-2.jpg",
     "fade": "No fade, short sides",
     "style": "Slick back, dyed top, design (back)",
     "texture": "Straight",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "sully-s-barber-styling"
   },
   {
-    "id": "sully-s-barbershop-3",
-    "shop": "Sully's Barbershop",
+    "id": "sully-s-barber-styling-3",
+    "shop": "Sully's Barber & Styling",
     "barber": null,
     "photo_number": 3,
-    "photo_url": "/photos/sully-s-barbershop-3.jpg",
+    "photo_url": "/photos/sully-s-barber-styling-3.jpg",
     "fade": "Light taper, no skin",
     "style": "Short curly top",
     "texture": "Curly",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "sully-s-barber-styling"
   },
   {
-    "id": "sully-s-barbershop-4",
-    "shop": "Sully's Barbershop",
+    "id": "sully-s-barber-styling-4",
+    "shop": "Sully's Barber & Styling",
     "barber": null,
     "photo_number": 4,
-    "photo_url": "/photos/sully-s-barbershop-4.jpg",
+    "photo_url": "/photos/sully-s-barber-styling-4.jpg",
     "fade": "High skin fade",
     "style": "Curly top",
     "texture": "Curly",
     "lineup": "None",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "sully-s-barber-styling"
   },
   {
-    "id": "sully-s-barbershop-5",
-    "shop": "Sully's Barbershop",
+    "id": "sully-s-barber-styling-5",
+    "shop": "Sully's Barber & Styling",
     "barber": null,
     "photo_number": 5,
-    "photo_url": "/photos/sully-s-barbershop-5.jpg",
+    "photo_url": "/photos/sully-s-barber-styling-5.jpg",
     "fade": "Mid skin taper",
     "style": "Buzz cut",
     "texture": "Straight",
     "lineup": "Front, C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "sully-s-barber-styling"
   },
   {
-    "id": "sully-s-barbershop-6",
-    "shop": "Sully's Barbershop",
+    "id": "sully-s-barber-styling-6",
+    "shop": "Sully's Barber & Styling",
     "barber": null,
     "photo_number": 6,
-    "photo_url": "/photos/sully-s-barbershop-6.jpg",
+    "photo_url": "/photos/sully-s-barber-styling-6.jpg",
     "fade": "No fade, #2 on sides",
     "style": "Comb over",
     "texture": "Straight",
     "lineup": "All around",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "sully-s-barber-styling"
   },
   {
-    "id": "sully-s-barbershop-7",
-    "shop": "Sully's Barbershop",
+    "id": "sully-s-barber-styling-7",
+    "shop": "Sully's Barber & Styling",
     "barber": null,
     "photo_number": 7,
-    "photo_url": "/photos/sully-s-barbershop-7.jpg",
+    "photo_url": "/photos/sully-s-barber-styling-7.jpg",
     "fade": "Mid skin fade",
     "style": "Man bun, undercut",
     "texture": "Straight",
     "lineup": "Front, C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "sully-s-barber-styling"
   },
   {
-    "id": "skips-barbershop-1",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-1",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 1,
-    "photo_url": "/photos/skips-barbershop-1.jpg",
+    "photo_url": "/photos/skip-s-barbershop-1.jpg",
     "fade": "High skin fade",
     "style": "Comb over",
     "texture": "Straight",
     "lineup": "Front, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-2",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-2",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 2,
-    "photo_url": "/photos/skips-barbershop-2.jpg",
+    "photo_url": "/photos/skip-s-barbershop-2.jpg",
     "fade": "Mid-high skin fade",
     "style": "Short, receding hairline",
     "texture": "Straight, thin",
     "lineup": "C cup",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-3",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-3",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 3,
-    "photo_url": "/photos/skips-barbershop-3.jpg",
+    "photo_url": "/photos/skip-s-barbershop-3.jpg",
     "fade": "Mid burst fade",
     "style": "Messy medium textured top",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-4",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-4",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 4,
-    "photo_url": "/photos/skips-barbershop-4.jpg",
+    "photo_url": "/photos/skip-s-barbershop-4.jpg",
     "fade": "Mid burst fade",
     "style": "Medium textured top",
     "texture": "Straight, textured",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-5",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-5",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 5,
-    "photo_url": "/photos/skips-barbershop-5.jpg",
+    "photo_url": "/photos/skip-s-barbershop-5.jpg",
     "fade": "Mid skin fade",
     "style": "Short curly top",
     "texture": "Curly",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-6",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-6",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 6,
-    "photo_url": "/photos/skips-barbershop-6.jpg",
+    "photo_url": "/photos/skip-s-barbershop-6.jpg",
     "fade": "No fade",
     "style": "Parted slick back, medium-long",
     "texture": "Straight",
     "lineup": "Natural, all around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-7",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-7",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 7,
-    "photo_url": "/photos/skips-barbershop-7.jpg",
+    "photo_url": "/photos/skip-s-barbershop-7.jpg",
     "fade": "Mid taper",
     "style": "Mullet, slick back",
     "texture": "Wavy",
     "lineup": "C cup",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-8",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-8",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 8,
-    "photo_url": "/photos/skips-barbershop-8.jpg",
+    "photo_url": "/photos/skip-s-barbershop-8.jpg",
     "fade": "High skin fade",
     "style": "Comb over",
     "texture": "Straight",
     "lineup": "No C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-9",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-9",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 9,
-    "photo_url": "/photos/skips-barbershop-9.jpg",
+    "photo_url": "/photos/skip-s-barbershop-9.jpg",
     "fade": "High skin fade",
     "style": "Short comb over",
     "texture": "Straight",
     "lineup": "No C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-10",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-10",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 10,
-    "photo_url": "/photos/skips-barbershop-10.jpg",
+    "photo_url": "/photos/skip-s-barbershop-10.jpg",
     "fade": "Mid-low taper",
     "style": "Slick back, medium-long",
     "texture": "Wavy",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-11",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-11",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 11,
-    "photo_url": "/photos/skips-barbershop-11.jpg",
+    "photo_url": "/photos/skip-s-barbershop-11.jpg",
     "fade": "Mid shadow fade, taper back",
     "style": "Side part comb over",
     "texture": "Straight",
     "lineup": "All around, C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "skip-s-barbershop"
   },
   {
-    "id": "skips-barbershop-12",
-    "shop": "Skips Barbershop",
+    "id": "skip-s-barbershop-12",
+    "shop": "Skip's Barbershop",
     "barber": null,
     "photo_number": 12,
-    "photo_url": "/photos/skips-barbershop-12.jpg",
+    "photo_url": "/photos/skip-s-barbershop-12.jpg",
     "fade": "No fade, tight sides",
     "style": "70/30 part, long top",
     "texture": "Straight",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "skip-s-barbershop"
   },
   {
     "id": "barbershop-deluxe-joey-conway-1",
@@ -513,7 +555,8 @@
     "style": "Medium, messy, bulk left on",
     "texture": "Straight",
     "lineup": "All around, C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-joey-conway"
   },
   {
     "id": "barbershop-deluxe-joey-conway-2",
@@ -525,7 +568,8 @@
     "style": "Long messy mod cut",
     "texture": "Wavy",
     "lineup": "None",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-joey-conway"
   },
   {
     "id": "barbershop-deluxe-joey-conway-3",
@@ -537,7 +581,8 @@
     "style": "Curly mullet, medium top + back",
     "texture": "Curly",
     "lineup": "None",
-    "beard": "Beard, no fade / lineup"
+    "beard": "Beard, no fade / lineup",
+    "barber_id": "barbershop-deluxe-joey-conway"
   },
   {
     "id": "barbershop-deluxe-joey-conway-4",
@@ -549,7 +594,8 @@
     "style": "Mullet mod cut, longer back + top",
     "texture": "Straight, textured",
     "lineup": "Sideburns",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-joey-conway"
   },
   {
     "id": "barbershop-deluxe-joey-conway-5",
@@ -561,7 +607,8 @@
     "style": "Comb over, slick back, medium",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "barbershop-deluxe-joey-conway"
   },
   {
     "id": "barbershop-deluxe-joey-conway-6",
@@ -573,7 +620,8 @@
     "style": "Comb over, medium, bulk left on",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-joey-conway"
   },
   {
     "id": "barbershop-deluxe-joey-conway-7",
@@ -585,7 +633,8 @@
     "style": "Slick back, medium",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-joey-conway"
   },
   {
     "id": "barbershop-deluxe-joey-conway-8",
@@ -597,7 +646,8 @@
     "style": "Comb over, medium",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-joey-conway"
   },
   {
     "id": "barbershop-deluxe-joey-conway-9",
@@ -609,7 +659,8 @@
     "style": "Slick back mullet, medium-long",
     "texture": "Wavy",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-joey-conway"
   },
   {
     "id": "barbershop-deluxe-joey-conway-10",
@@ -621,7 +672,8 @@
     "style": "Comb over, slick back",
     "texture": "Straight",
     "lineup": "All around, C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-joey-conway"
   },
   {
     "id": "barbershop-deluxe-jill-martin-1",
@@ -633,7 +685,8 @@
     "style": "Medium messy top",
     "texture": "Wavy",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-jill-martin"
   },
   {
     "id": "barbershop-deluxe-jill-martin-2",
@@ -645,7 +698,8 @@
     "style": "Buzz cut",
     "texture": "Straight",
     "lineup": "None",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-jill-martin"
   },
   {
     "id": "barbershop-deluxe-jill-martin-3",
@@ -657,7 +711,8 @@
     "style": "Slick back",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-jill-martin"
   },
   {
     "id": "barbershop-deluxe-jill-martin-4",
@@ -669,7 +724,8 @@
     "style": "Slick back, long back",
     "texture": "Wavy / curly",
     "lineup": "Sideburns",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-jill-martin"
   },
   {
     "id": "barbershop-deluxe-jill-martin-5",
@@ -681,7 +737,8 @@
     "style": "Long messy textured top",
     "texture": "Wavy",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-jill-martin"
   },
   {
     "id": "barbershop-deluxe-jill-martin-6",
@@ -693,7 +750,8 @@
     "style": "Slick back, top + back same length",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "barbershop-deluxe-jill-martin"
   },
   {
     "id": "barbershop-deluxe-jill-martin-7",
@@ -705,7 +763,8 @@
     "style": "Middle part slick back, long",
     "texture": "Curly",
     "lineup": "None",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-jill-martin"
   },
   {
     "id": "barbershop-deluxe-jill-martin-8",
@@ -717,7 +776,8 @@
     "style": "Slick back, design (sides)",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-jill-martin"
   },
   {
     "id": "barbershop-deluxe-jill-martin-9",
@@ -729,7 +789,8 @@
     "style": "Medium textured top + back",
     "texture": "Wavy, textured",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-jill-martin"
   },
   {
     "id": "barbershop-deluxe-justin-simas-1",
@@ -741,7 +802,8 @@
     "style": "Slick back, medium-long",
     "texture": "Straight",
     "lineup": "Natural",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-justin-simas"
   },
   {
     "id": "barbershop-deluxe-justin-simas-2",
@@ -753,7 +815,8 @@
     "style": "Slick back, medium",
     "texture": "Straight",
     "lineup": "Lined up, C cup",
-    "beard": "Light beard"
+    "beard": "Light beard",
+    "barber_id": "barbershop-deluxe-justin-simas"
   },
   {
     "id": "barbershop-deluxe-justin-simas-3",
@@ -765,7 +828,8 @@
     "style": "Slick back, medium",
     "texture": "Straight",
     "lineup": "Lined up, C cup",
-    "beard": "Light beard"
+    "beard": "Light beard",
+    "barber_id": "barbershop-deluxe-justin-simas"
   },
   {
     "id": "barbershop-deluxe-justin-simas-4",
@@ -777,7 +841,8 @@
     "style": "Slick back, medium",
     "texture": "Straight",
     "lineup": "Lined up, C cup",
-    "beard": "Light beard"
+    "beard": "Light beard",
+    "barber_id": "barbershop-deluxe-justin-simas"
   },
   {
     "id": "barbershop-deluxe-justin-simas-5",
@@ -789,7 +854,8 @@
     "style": "Messy curly top + back",
     "texture": "Curly",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-justin-simas"
   },
   {
     "id": "barbershop-deluxe-justin-simas-6",
@@ -801,7 +867,8 @@
     "style": "Slick back, medium-long",
     "texture": "Straight",
     "lineup": "Natural",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "barbershop-deluxe-justin-simas"
   },
   {
     "id": "barbershop-deluxe-justin-simas-7",
@@ -813,7 +880,8 @@
     "style": "Slick back, medium",
     "texture": "Straight",
     "lineup": "Natural",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "barbershop-deluxe-justin-simas"
   },
   {
     "id": "bostonian-barber-shop-matt-penardi-1",
@@ -825,7 +893,8 @@
     "style": "Medium-short messy top",
     "texture": "Straight",
     "lineup": "No C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "bostonian-barber-shop-matt-penardi"
   },
   {
     "id": "bostonian-barber-shop-matt-penardi-2",
@@ -837,7 +906,8 @@
     "style": "Short textured top",
     "texture": "Straight, textured",
     "lineup": "C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "bostonian-barber-shop-matt-penardi"
   },
   {
     "id": "bostonian-barber-shop-matt-penardi-3",
@@ -849,7 +919,8 @@
     "style": "Side part slick back",
     "texture": "Straight",
     "lineup": "Natural",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-matt-penardi"
   },
   {
     "id": "bostonian-barber-shop-matt-penardi-4",
@@ -861,7 +932,8 @@
     "style": "Mullet, short front, textured messy all around",
     "texture": "Straight, textured",
     "lineup": "No C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "bostonian-barber-shop-matt-penardi"
   },
   {
     "id": "bostonian-barber-shop-matt-penardi-5",
@@ -873,7 +945,8 @@
     "style": "Comb over, medium",
     "texture": "Straight",
     "lineup": "No C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-matt-penardi"
   },
   {
     "id": "bostonian-barber-shop-matt-penardi-6",
@@ -885,7 +958,8 @@
     "style": "Slick back, medium-long",
     "texture": "Straight",
     "lineup": "No C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "bostonian-barber-shop-matt-penardi"
   },
   {
     "id": "bostonian-barber-shop-matt-penardi-7",
@@ -897,7 +971,8 @@
     "style": "Mullet, long messy textured top",
     "texture": "Straight, textured",
     "lineup": "Sides",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-matt-penardi"
   },
   {
     "id": "bostonian-barber-shop-matt-penardi-8",
@@ -909,7 +984,8 @@
     "style": "Buzz cut",
     "texture": "Straight",
     "lineup": "All around, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-matt-penardi"
   },
   {
     "id": "bostonian-barber-shop-maicon-carvalho-1",
@@ -921,7 +997,8 @@
     "style": "Medium-long messy textured top",
     "texture": "Straight / wavy, textured",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-maicon-carvalho"
   },
   {
     "id": "bostonian-barber-shop-maicon-carvalho-2",
@@ -933,7 +1010,8 @@
     "style": "Medium textured top",
     "texture": "Straight, textured",
     "lineup": "Lined up, C cup (dark)",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-maicon-carvalho"
   },
   {
     "id": "bostonian-barber-shop-maicon-carvalho-3",
@@ -945,7 +1023,8 @@
     "style": "Middle part slick back",
     "texture": "Straight",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-maicon-carvalho"
   },
   {
     "id": "bostonian-barber-shop-maicon-carvalho-4",
@@ -957,7 +1036,8 @@
     "style": "Medium top",
     "texture": "Straight / wavy",
     "lineup": "C cup (dark)",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "bostonian-barber-shop-maicon-carvalho"
   },
   {
     "id": "bostonian-barber-shop-maicon-carvalho-5",
@@ -969,7 +1049,8 @@
     "style": "Short comb over",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-maicon-carvalho"
   },
   {
     "id": "bostonian-barber-shop-maicon-carvalho-6",
@@ -981,7 +1062,8 @@
     "style": "Middle part slick back, medium-long",
     "texture": "Wavy",
     "lineup": "Natural, all around",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "bostonian-barber-shop-maicon-carvalho"
   },
   {
     "id": "bostonian-barber-shop-maicon-carvalho-7",
@@ -993,7 +1075,8 @@
     "style": "Mullet, messy middle part, medium-long",
     "texture": "Wavy",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-maicon-carvalho"
   },
   {
     "id": "bostonian-barber-shop-maicon-carvalho-8",
@@ -1005,331 +1088,359 @@
     "style": "Middle part slick back, medium-long",
     "texture": "Straight",
     "lineup": "Natural, all around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-maicon-carvalho"
   },
   {
-    "id": "bostonian-barber-shop-john-henry-1",
+    "id": "bostonian-barber-shop-john-henry-johnson-1",
     "shop": "Bostonian Barber Shop",
-    "barber": "John-Henry",
+    "barber": "John-Henry Johnson",
     "photo_number": 1,
-    "photo_url": "/photos/bostonian-barber-shop-john-henry-1.jpg",
+    "photo_url": "/photos/bostonian-barber-shop-john-henry-johnson-1.jpg",
     "fade": "Mid skin fade",
     "style": "Comb over",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-john-henry-johnson"
   },
   {
-    "id": "bostonian-barber-shop-john-henry-2",
+    "id": "bostonian-barber-shop-john-henry-johnson-2",
     "shop": "Bostonian Barber Shop",
-    "barber": "John-Henry",
+    "barber": "John-Henry Johnson",
     "photo_number": 2,
-    "photo_url": "/photos/bostonian-barber-shop-john-henry-2.jpg",
+    "photo_url": "/photos/bostonian-barber-shop-john-henry-johnson-2.jpg",
     "fade": "Mid taper (sides + back)",
     "style": "Long bulky messy top",
     "texture": "Wavy",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-john-henry-johnson"
   },
   {
-    "id": "bostonian-barber-shop-john-henry-3",
+    "id": "bostonian-barber-shop-john-henry-johnson-3",
     "shop": "Bostonian Barber Shop",
-    "barber": "John-Henry",
+    "barber": "John-Henry Johnson",
     "photo_number": 3,
-    "photo_url": "/photos/bostonian-barber-shop-john-henry-3.jpg",
+    "photo_url": "/photos/bostonian-barber-shop-john-henry-johnson-3.jpg",
     "fade": "Tight sides, taper back",
     "style": "Slick back, medium",
     "texture": "Straight",
     "lineup": "Natural, all around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-john-henry-johnson"
   },
   {
-    "id": "bostonian-barber-shop-john-henry-4",
+    "id": "bostonian-barber-shop-john-henry-johnson-4",
     "shop": "Bostonian Barber Shop",
-    "barber": "John-Henry",
+    "barber": "John-Henry Johnson",
     "photo_number": 4,
-    "photo_url": "/photos/bostonian-barber-shop-john-henry-4.jpg",
+    "photo_url": "/photos/bostonian-barber-shop-john-henry-johnson-4.jpg",
     "fade": "Low taper (sides + back), tight sides",
     "style": "Medium top",
     "texture": "Straight",
     "lineup": "Natural, all around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-john-henry-johnson"
   },
   {
-    "id": "bostonian-barber-shop-john-henry-5",
+    "id": "bostonian-barber-shop-john-henry-johnson-5",
     "shop": "Bostonian Barber Shop",
-    "barber": "John-Henry",
+    "barber": "John-Henry Johnson",
     "photo_number": 5,
-    "photo_url": "/photos/bostonian-barber-shop-john-henry-5.jpg",
+    "photo_url": "/photos/bostonian-barber-shop-john-henry-johnson-5.jpg",
     "fade": "Low taper (sides + back)",
     "style": "Slick back, medium",
     "texture": "Straight",
     "lineup": "Natural, all around",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "bostonian-barber-shop-john-henry-johnson"
   },
   {
-    "id": "bostonian-barber-shop-john-henry-6",
+    "id": "bostonian-barber-shop-john-henry-johnson-6",
     "shop": "Bostonian Barber Shop",
-    "barber": "John-Henry",
+    "barber": "John-Henry Johnson",
     "photo_number": 6,
-    "photo_url": "/photos/bostonian-barber-shop-john-henry-6.jpg",
+    "photo_url": "/photos/bostonian-barber-shop-john-henry-johnson-6.jpg",
     "fade": "Bald",
     "style": "Bald",
     "texture": "Bald",
     "lineup": "None",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "bostonian-barber-shop-john-henry-johnson"
   },
   {
-    "id": "bostonian-barber-shop-john-henry-7",
+    "id": "bostonian-barber-shop-john-henry-johnson-7",
     "shop": "Bostonian Barber Shop",
-    "barber": "John-Henry",
+    "barber": "John-Henry Johnson",
     "photo_number": 7,
-    "photo_url": "/photos/bostonian-barber-shop-john-henry-7.jpg",
+    "photo_url": "/photos/bostonian-barber-shop-john-henry-johnson-7.jpg",
     "fade": "No fade, tight sides",
     "style": "Medium-short top",
     "texture": "Coarse / coily",
     "lineup": "Natural, all around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-john-henry-johnson"
   },
   {
-    "id": "bostonian-barber-shop-john-henry-8",
+    "id": "bostonian-barber-shop-john-henry-johnson-8",
     "shop": "Bostonian Barber Shop",
-    "barber": "John-Henry",
+    "barber": "John-Henry Johnson",
     "photo_number": 8,
-    "photo_url": "/photos/bostonian-barber-shop-john-henry-8.jpg",
+    "photo_url": "/photos/bostonian-barber-shop-john-henry-johnson-8.jpg",
     "fade": "Low taper",
     "style": "Dreads",
     "texture": "Dreads",
     "lineup": "Lined up",
-    "beard": "Beard"
+    "beard": "Beard",
+    "barber_id": "bostonian-barber-shop-john-henry-johnson"
   },
   {
-    "id": "bostonian-barber-shop-john-henry-9",
+    "id": "bostonian-barber-shop-john-henry-johnson-9",
     "shop": "Bostonian Barber Shop",
-    "barber": "John-Henry",
+    "barber": "John-Henry Johnson",
     "photo_number": 9,
-    "photo_url": "/photos/bostonian-barber-shop-john-henry-9.jpg",
+    "photo_url": "/photos/bostonian-barber-shop-john-henry-johnson-9.jpg",
     "fade": "Low taper (sides + back)",
     "style": "Afro, medium",
     "texture": "Coarse / coily",
     "lineup": "Natural, all around, C cup",
-    "beard": "Light beard"
+    "beard": "Light beard",
+    "barber_id": "bostonian-barber-shop-john-henry-johnson"
   },
   {
-    "id": "bostonian-barber-shop-john-henry-10",
+    "id": "bostonian-barber-shop-john-henry-johnson-10",
     "shop": "Bostonian Barber Shop",
-    "barber": "John-Henry",
+    "barber": "John-Henry Johnson",
     "photo_number": 10,
-    "photo_url": "/photos/bostonian-barber-shop-john-henry-10.jpg",
+    "photo_url": "/photos/bostonian-barber-shop-john-henry-johnson-10.jpg",
     "fade": "Mid taper (sides + back)",
     "style": "Afro, medium",
     "texture": "Coarse / coily",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "bostonian-barber-shop-john-henry-johnson"
   },
   {
-    "id": "vixx-salon-barbershop-adrian-de-leon-1",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-adrian-de-leon-1",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Adrian De Leon",
     "photo_number": 1,
-    "photo_url": "/photos/vixx-salon-barbershop-adrian-de-leon-1.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-adrian-de-leon-1.jpg",
     "fade": "No fade",
     "style": "Mullet, messy top, medium-long",
     "texture": "Straight",
     "lineup": "Natural",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "huntington-salon-barbershop-adrian-de-leon"
   },
   {
-    "id": "vixx-salon-barbershop-adrian-de-leon-2",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-adrian-de-leon-2",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Adrian De Leon",
     "photo_number": 2,
-    "photo_url": "/photos/vixx-salon-barbershop-adrian-de-leon-2.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-adrian-de-leon-2.jpg",
     "fade": "Low taper",
     "style": "Buzz cut",
     "texture": "Straight",
     "lineup": "Front + all around",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "huntington-salon-barbershop-adrian-de-leon"
   },
   {
-    "id": "vixx-salon-barbershop-adrian-de-leon-3",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-adrian-de-leon-3",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Adrian De Leon",
     "photo_number": 3,
-    "photo_url": "/photos/vixx-salon-barbershop-adrian-de-leon-3.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-adrian-de-leon-3.jpg",
     "fade": "High taper",
     "style": "Braids",
     "texture": "Braids",
     "lineup": "Front, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "huntington-salon-barbershop-adrian-de-leon"
   },
   {
-    "id": "vixx-salon-barbershop-adrian-de-leon-4",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-adrian-de-leon-4",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Adrian De Leon",
     "photo_number": 4,
-    "photo_url": "/photos/vixx-salon-barbershop-adrian-de-leon-4.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-adrian-de-leon-4.jpg",
     "fade": "Low taper",
     "style": "Medium messy top + back",
     "texture": "Straight, textured",
     "lineup": "Natural, all around",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "huntington-salon-barbershop-adrian-de-leon"
   },
   {
-    "id": "vixx-salon-barbershop-adrian-de-leon-5",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-adrian-de-leon-5",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Adrian De Leon",
     "photo_number": 5,
-    "photo_url": "/photos/vixx-salon-barbershop-adrian-de-leon-5.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-adrian-de-leon-5.jpg",
     "fade": "No fade, tight sides",
     "style": "Middle part",
     "texture": "Wavy",
     "lineup": "Natural, all around",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "huntington-salon-barbershop-adrian-de-leon"
   },
   {
-    "id": "vixx-salon-barbershop-adrian-de-leon-6",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-adrian-de-leon-6",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Adrian De Leon",
     "photo_number": 6,
-    "photo_url": "/photos/vixx-salon-barbershop-adrian-de-leon-6.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-adrian-de-leon-6.jpg",
     "fade": "Low burst fade",
     "style": "Short top",
     "texture": "Straight",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "huntington-salon-barbershop-adrian-de-leon"
   },
   {
-    "id": "vixx-salon-barbershop-adrian-de-leon-7",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-adrian-de-leon-7",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Adrian De Leon",
     "photo_number": 7,
-    "photo_url": "/photos/vixx-salon-barbershop-adrian-de-leon-7.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-adrian-de-leon-7.jpg",
     "fade": "High skin fade",
     "style": "Curly top",
     "texture": "Coarse / coily",
     "lineup": "Front, no C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "huntington-salon-barbershop-adrian-de-leon"
   },
   {
-    "id": "vixx-salon-barbershop-adrian-de-leon-8",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-adrian-de-leon-8",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Adrian De Leon",
     "photo_number": 8,
-    "photo_url": "/photos/vixx-salon-barbershop-adrian-de-leon-8.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-adrian-de-leon-8.jpg",
     "fade": "Low taper, tight sides",
     "style": "Medium flip in front",
     "texture": "Straight",
     "lineup": "Natural, all around",
-    "beard": "Beard, no lineup"
+    "beard": "Beard, no lineup",
+    "barber_id": "huntington-salon-barbershop-adrian-de-leon"
   },
   {
-    "id": "vixx-salon-barbershop-adrian-de-leon-9",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-adrian-de-leon-9",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Adrian De Leon",
     "photo_number": 9,
-    "photo_url": "/photos/vixx-salon-barbershop-adrian-de-leon-9.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-adrian-de-leon-9.jpg",
     "fade": "Low taper, tight sides",
     "style": "Hard part, medium",
     "texture": "Straight",
     "lineup": "Natural, all around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "huntington-salon-barbershop-adrian-de-leon"
   },
   {
-    "id": "vixx-salon-barbershop-adrian-de-leon-10",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-adrian-de-leon-10",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Adrian De Leon",
     "photo_number": 10,
-    "photo_url": "/photos/vixx-salon-barbershop-adrian-de-leon-10.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-adrian-de-leon-10.jpg",
     "fade": "Low taper",
     "style": "Mullet, medium-long",
     "texture": "Curly",
     "lineup": "Natural, all around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "huntington-salon-barbershop-adrian-de-leon"
   },
   {
-    "id": "vixx-salon-barbershop-jayan-la-maquina-1",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-jayan-la-maquina-1",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Jayan La Maquina",
     "photo_number": 1,
-    "photo_url": "/photos/vixx-salon-barbershop-jayan-la-maquina-1.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-jayan-la-maquina-1.jpg",
     "fade": "No fade, clean sides",
     "style": "Middle part slick back",
     "texture": "Wavy / curly",
     "lineup": "Natural, all around",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "huntington-salon-barbershop-jayan-la-maquina"
   },
   {
-    "id": "vixx-salon-barbershop-jayan-la-maquina-2",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-jayan-la-maquina-2",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Jayan La Maquina",
     "photo_number": 2,
-    "photo_url": "/photos/vixx-salon-barbershop-jayan-la-maquina-2.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-jayan-la-maquina-2.jpg",
     "fade": "High skin fade",
     "style": "Comb over",
     "texture": "Straight",
     "lineup": "No C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "huntington-salon-barbershop-jayan-la-maquina"
   },
   {
-    "id": "vixx-salon-barbershop-jayan-la-maquina-3",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-jayan-la-maquina-3",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Jayan La Maquina",
     "photo_number": 3,
-    "photo_url": "/photos/vixx-salon-barbershop-jayan-la-maquina-3.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-jayan-la-maquina-3.jpg",
     "fade": "High skin fade",
     "style": "Comb over, hard part",
     "texture": "Straight",
     "lineup": "Front, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "huntington-salon-barbershop-jayan-la-maquina"
   },
   {
-    "id": "vixx-salon-barbershop-jayan-la-maquina-4",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-jayan-la-maquina-4",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Jayan La Maquina",
     "photo_number": 4,
-    "photo_url": "/photos/vixx-salon-barbershop-jayan-la-maquina-4.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-jayan-la-maquina-4.jpg",
     "fade": "No fade",
     "style": "Mullet, medium-long",
     "texture": "Curly",
     "lineup": "Natural",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "huntington-salon-barbershop-jayan-la-maquina"
   },
   {
-    "id": "vixx-salon-barbershop-jayan-la-maquina-5",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-jayan-la-maquina-5",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Jayan La Maquina",
     "photo_number": 5,
-    "photo_url": "/photos/vixx-salon-barbershop-jayan-la-maquina-5.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-jayan-la-maquina-5.jpg",
     "fade": "Low taper, tight sides",
     "style": "Short comb over",
     "texture": "Straight",
     "lineup": "Natural",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "huntington-salon-barbershop-jayan-la-maquina"
   },
   {
-    "id": "vixx-salon-barbershop-jayan-la-maquina-6",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-jayan-la-maquina-6",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Jayan La Maquina",
     "photo_number": 6,
-    "photo_url": "/photos/vixx-salon-barbershop-jayan-la-maquina-6.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-jayan-la-maquina-6.jpg",
     "fade": "Low taper, tight sides",
     "style": "Medium-short top",
     "texture": "Straight",
     "lineup": "Natural",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "huntington-salon-barbershop-jayan-la-maquina"
   },
   {
-    "id": "vixx-salon-barbershop-jayan-la-maquina-7",
-    "shop": "Vixx Salon & Barbershop",
+    "id": "huntington-salon-barbershop-jayan-la-maquina-7",
+    "shop": "Huntington Salon & Barbershop",
     "barber": "Jayan La Maquina",
     "photo_number": 7,
-    "photo_url": "/photos/vixx-salon-barbershop-jayan-la-maquina-7.jpg",
+    "photo_url": "/photos/huntington-salon-barbershop-jayan-la-maquina-7.jpg",
     "fade": "No fade, short sideburns into beard",
     "style": "Slick back, medium-long",
     "texture": "Wavy",
     "lineup": "Natural",
-    "beard": "Beard, no lineup"
+    "beard": "Beard, no lineup",
+    "barber_id": "huntington-salon-barbershop-jayan-la-maquina"
   },
   {
     "id": "boston-blendz-barbershop-1",
@@ -1341,7 +1452,8 @@
     "style": "Wave cut, design (sides)",
     "texture": "Coarse / coily (waves)",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-2",
@@ -1353,7 +1465,8 @@
     "style": "Samurai ponytail, design (sides)",
     "texture": "Straight / wavy",
     "lineup": "Lined up",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-3",
@@ -1365,7 +1478,8 @@
     "style": "Short top",
     "texture": "Straight",
     "lineup": "Front",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-4",
@@ -1377,7 +1491,8 @@
     "style": "Side part comb over, hard part",
     "texture": "Straight",
     "lineup": "All around, no C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-5",
@@ -1389,7 +1504,8 @@
     "style": "Buzz cut, design",
     "texture": "Coarse / coily",
     "lineup": "Front, C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-6",
@@ -1401,7 +1517,8 @@
     "style": "Undercut",
     "texture": "Curly",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-7",
@@ -1413,7 +1530,8 @@
     "style": "Slick back, short",
     "texture": "Straight",
     "lineup": "Front",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-8",
@@ -1425,7 +1543,8 @@
     "style": "Buzz cut, design (back)",
     "texture": "Coarse / coily",
     "lineup": "Lined up",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-9",
@@ -1437,7 +1556,8 @@
     "style": "Buzz cut, design (sides)",
     "texture": "Coarse / coily",
     "lineup": "Front + all around, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-10",
@@ -1449,7 +1569,8 @@
     "style": "Short top",
     "texture": "Straight",
     "lineup": "All around, C cup",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-11",
@@ -1461,7 +1582,8 @@
     "style": "High top",
     "texture": "Coarse / coily",
     "lineup": "Front, C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "boston-blendz-barbershop-12",
@@ -1473,7 +1595,8 @@
     "style": "Wave cut",
     "texture": "Coarse / coily (waves)",
     "lineup": "All around, C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "boston-blendz-barbershop"
   },
   {
     "id": "supreme-barbershop-1",
@@ -1485,7 +1608,8 @@
     "style": "Comb over, hard part, medium",
     "texture": "Straight",
     "lineup": "Front, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "supreme-barbershop"
   },
   {
     "id": "supreme-barbershop-2",
@@ -1497,7 +1621,8 @@
     "style": "Medium-long messy top",
     "texture": "Wavy",
     "lineup": "C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "supreme-barbershop"
   },
   {
     "id": "supreme-barbershop-3",
@@ -1509,7 +1634,8 @@
     "style": "Short messy textured top",
     "texture": "Wavy, textured",
     "lineup": "C cup",
-    "beard": "Lineup"
+    "beard": "Lineup",
+    "barber_id": "supreme-barbershop"
   },
   {
     "id": "supreme-barbershop-4",
@@ -1521,7 +1647,8 @@
     "style": "Comb over, hard part, medium",
     "texture": "Straight",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "supreme-barbershop"
   },
   {
     "id": "supreme-barbershop-5",
@@ -1533,7 +1660,8 @@
     "style": "Buzz cut, design (sides)",
     "texture": "Straight",
     "lineup": "Front, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "supreme-barbershop"
   },
   {
     "id": "supreme-barbershop-6",
@@ -1545,7 +1673,8 @@
     "style": "Buzz cut",
     "texture": "Coarse / coily",
     "lineup": "All around, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "supreme-barbershop"
   },
   {
     "id": "supreme-barbershop-7",
@@ -1557,7 +1686,8 @@
     "style": "Wave cut",
     "texture": "Wavy",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "supreme-barbershop"
   },
   {
     "id": "supreme-barbershop-8",
@@ -1569,7 +1699,8 @@
     "style": "Buzz cut, design",
     "texture": "Straight",
     "lineup": "Front",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "supreme-barbershop"
   },
   {
     "id": "supreme-barbershop-9",
@@ -1581,7 +1712,8 @@
     "style": "Buzz cut, design (front)",
     "texture": "Coarse / coily",
     "lineup": "All around, C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "supreme-barbershop"
   },
   {
     "id": "supreme-barbershop-10",
@@ -1593,7 +1725,8 @@
     "style": "Short curly top, design (back)",
     "texture": "Curly",
     "lineup": "All around, C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "supreme-barbershop"
   },
   {
     "id": "yuca-cuttz-1",
@@ -1605,7 +1738,8 @@
     "style": "Bald",
     "texture": "Bald",
     "lineup": "None",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "yuca-cuttz"
   },
   {
     "id": "yuca-cuttz-2",
@@ -1617,7 +1751,8 @@
     "style": "Buzz cut",
     "texture": "Straight",
     "lineup": "All around, C cup",
-    "beard": "Beard"
+    "beard": "Beard",
+    "barber_id": "yuca-cuttz"
   },
   {
     "id": "yuca-cuttz-3",
@@ -1629,7 +1764,8 @@
     "style": "Braids",
     "texture": "Braids",
     "lineup": "All around",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "yuca-cuttz"
   },
   {
     "id": "yuca-cuttz-4",
@@ -1641,7 +1777,8 @@
     "style": "Buzz cut",
     "texture": "Coarse / coily",
     "lineup": "All around, C cup",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "yuca-cuttz"
   },
   {
     "id": "yuca-cuttz-5",
@@ -1653,7 +1790,8 @@
     "style": "Buzz cut",
     "texture": "Straight",
     "lineup": "All around, no C cup",
-    "beard": "No beard"
+    "beard": "No beard",
+    "barber_id": "yuca-cuttz"
   },
   {
     "id": "yuca-cuttz-6",
@@ -1665,7 +1803,8 @@
     "style": "Wave cut",
     "texture": "Wavy",
     "lineup": "All around, no C cup",
-    "beard": "Fade + lineup"
+    "beard": "Fade + lineup",
+    "barber_id": "yuca-cuttz"
   },
   {
     "id": "yuca-cuttz-7",
@@ -1677,6 +1816,7 @@
     "style": "Braids",
     "texture": "Braids",
     "lineup": "All around, C cup",
-    "beard": "Light beard"
+    "beard": "Light beard",
+    "barber_id": "yuca-cuttz"
   }
 ]

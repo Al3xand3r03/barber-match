@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body><div class="fig" id="fig">
+<h1><b>Figure 1 ·</b> Business logic: from a photo to a booked, rated cut</h1>
+<p class="sub">Every step names its decision and who makes it. Red text is what happens when the answer is no or the step fails. Dashed boxes are optional.</p>
+
+<div class="lane"><div class="lane-label">Barber side</div><div class="row">
+ <div class="box io"><span class="t">INPUT</span><span class="d">Barber's finished cuts; Shop Info price and address</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag PERSON">PERSON</span><span class="t">M1 Profile</span><span class="d">Price, service, length, open times</span><span class="no">Incomplete: saved as a draft</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag RULE">RULE</span><span class="t">M2 Import / upload</span><span class="d">Imported photos are drafts until approved (R-CONS-01)</span><span class="no">Fails: upload by hand</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag MODEL">MODEL</span><span class="t">M3 Tag the cut</span><span class="d">Gemini labels the five Haircut Terms + confidence</span><span class="no">Gemini off: barber tags by hand</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag RULE">RULE</span><span class="t">Confident and in the Terms?</span><span class="d">Confidence ≥ 0.7, every word in the vocabulary (R-TAG-02)</span><span class="no">No: barber confirms first</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag PERSON">PERSON</span><span class="t">Barber approves</span><span class="d">Edits tags if needed, publishes</span></div><div class="arrow">→</div>
+ <div class="box io"><span class="t">LIVE POSTS</span><span class="d">140 team-labeled haircuts + approved uploads</span></div>
+</div></div>
+
+<div class="lane"><div class="lane-label">Customer: find</div><div class="row">
+ <div class="box io"><span class="t">INPUT</span><span class="d">Photo and/or description; budget, area, time, hair type</span></div><div class="arrow">→</div>
+ <div class="box opt"><span class="tag MODEL">MODEL</span><span class="t">M4 Face scan</span><span class="d">Suggests cuts for face shape; never rates looks</span><span class="no">Blurry: retake. Fails: skip</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag MODEL">MODEL</span><span class="t">M5 Read the cut</span><span class="d">Gemini turns input into the five Haircut Terms</span><span class="no">Blurry: retake. Vague: 4 options. Race/looks: declined. Down: keywords</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag PERSON">PERSON</span><span class="t">S1 Confirm</span><span class="d">Customer edits or clears any field</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag RULE">RULE</span><span class="t">Score all posts</span><span class="d">Style 40 · Fade 30 · Texture 15 · Lineup 10 · Beard 5</span><span class="no">None ≥ 45%: suggest clearing a field</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag RULE">RULE</span><span class="t">M6 Filter</span><span class="d">Budget, distance, open time, hair type</span><span class="no">None left: show counts, ask which to widen</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag RULE">RULE</span><span class="t">M7 Rank</span><span class="d">0.90 match + 0.06 outcomes + 0.04 distance</span><span class="no">Fails: distance, then rating</span></div>
+</div></div>
+
+<div class="lane"><div class="lane-label">Customer: book</div><div class="row">
+ <div class="box io"><span class="t">OUTPUT</span><span class="d">Feed with "why this", map, top 5 barbers</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag PERSON">PERSON</span><span class="t">S2–S3 Choose</span><span class="d">Customer picks a cut, then a time</span><span class="no">No time fits: other barbers</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag RULE">RULE</span><span class="t">M8 Book</span><span class="d">5-min hold; confirm only if still open and paid</span><span class="no">Taken or declined: no charge, pick again</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag RULE">RULE</span><span class="t">Reminders</span><span class="d">24 h and 2 h before, to the inbox</span><span class="no">Turned off: none sent</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag PERSON">PERSON</span><span class="t">S5 Attendance</span><span class="d">Barber records showed / on time</span><span class="no">Nothing recorded: no data, no penalty</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag PERSON">PERSON</span><span class="t">S4 Review</span><span class="d">Rating, public text, private note</span><span class="no">Skipped: one reminder after 24 h</span></div><div class="arrow">→</div>
+ <div class="box"><span class="tag RULE">RULE</span><span class="t">M9 History</span><span class="d">Who may review, who sees each note</span></div>
+</div></div>
+<p class="loop"><b>Loops:</b> M9 ratings on similar cuts feed the outcome term in M7 · <b>M10 next cut</b> (MODEL, optional): Gemini suggests one post after a booking; if it fails, nothing is shown · the customer can search again at any time (PERSON).</p>
+
+<div class="legend"><span><span class="tag RULE">RULE</span>in code</span><span><span class="tag MODEL">MODEL</span>Gemini call</span><span><span class="tag PERSON">PERSON</span>a screen where someone decides</span><span>Dashed: optional step</span></div>
+</div></body></html>
