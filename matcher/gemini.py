@@ -35,6 +35,11 @@ Lineup: Front, Sides, All around (= sides + back, NOT front), Front + all around
 Lined up, Sideburns, None; for Mid fades and higher add ", C cup" or ", no C cup" (e.g. Front, no C cup).
 Beard: Fade + lineup, Fade, Lineup, Beard, Beard, no fade, Beard, no lineup, Beard, no fade / lineup, Light beard, No beard."""
 
+ISSUE_RULE = ("Write \"issue\" as one or two short sentences spoken directly to the person, in the second\n"
+              "  person (\"you\", \"your\"), never \"the customer\" or \"the user\". Say what is wrong and what they can do\n"
+              "  instead, for example: \"Your photo is too blurry to read the fade. Try a clearer photo of the back and\n"
+              "  sides.\" or \"This looks like a request for a manicure, not a haircut. Describe the cut you want.\"")
+
 PROMPT = """You describe men's and women's haircuts for a barber-matching app.
 Describe the haircut the customer wants using ONLY the standard terms below, in the same
 format a barber would use to label a photo of their work.
@@ -46,9 +51,16 @@ Rules:
   gender, age or any other personal trait.
 - If the customer gives both a photo and a description, the description wins where they conflict.
 - Use null for any field you cannot tell (for example lineup in a photo taken from the front only,
-  or beard when the description doesn't mention it).
+  or beard when the description doesn't mention it). With no photo, texture is null unless the
+  description names the hair texture (straight, wavy, curly, coily); "messy" or "long" is not a texture.
 - If a photo is given and it is blurry, shows no hair/haircut, or is not a photo of a person's
-  head, set "usable" to false and explain in "issue". Otherwise "usable" is true and "issue" is null.
+  head, set "usable" to false and explain in "issue".
+- If the description asks for something other than a haircut (food, nails, a car repair, a question
+  unrelated to hair), set "usable" to false and explain in "issue". A vague haircut request (for example
+  "something fresh" or "a clean cut") is still about a haircut: keep "usable" true and use null for every
+  field you can't tell; the app will ask a follow-up question.
+- """ + ISSUE_RULE + """
+- Otherwise "usable" is true and "issue" is null.
 
 Return JSON only, with exactly these keys:
 {{"usable": true, "issue": null, "fade": "...", "style": "...", "texture": "...", "lineup": "...", "beard": "...",
@@ -143,6 +155,7 @@ Rules:
   guess and lower "confidence".
 - "confidence" is a number from 0 to 1 for the whole label set.
 - If the photo does not show a haircut, set "usable" to false and explain in "issue".
+- """ + ISSUE_RULE.replace("the cut you want", "upload a photo of a finished cut") + """
 {caption}
 Return JSON only, with exactly these keys:
 {{"usable": true, "issue": null, "fade": "...", "style": "...", "texture": "...", "lineup": "...", "beard": "...",
@@ -177,6 +190,7 @@ Rules:
 - Keep the customer's own hair texture in the "texture" field.
 - If the photo is blurry, does not show a face and hair, or you are not confident, set "usable" to false
   and explain in "issue", and return no suggestions.
+- """ + ISSUE_RULE + """
 {note}
 Return JSON only:
 {{"usable": true, "issue": null, "confidence": 0.0,

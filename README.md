@@ -1,6 +1,6 @@
 # Barber Match
 
-MKTG 4604 Value Generation Project. A customer uploads a photo of the haircut they want, or describes it. They see matching work from Boston barbers, filtered by budget, area and time, and book from the post they like. After the cut they rate it, and the rating improves future matches. Barbers manage their profile, availability and posts.
+MKTG 4604 Value Generation Project. A customer uploads a photo of the haircut they want, or describes it. They see matching work from Boston barbers, filtered by budget, area and time, and book from the post they like. After the cut they rate it, and the rating improves future matches. Barbers manage their profile, availability and posts; AI suggests tags for each post, and nothing is published until the barber approves it.
 
 The spec is `docs/VGP_Spec_Sheet_Combined.docx`. It merges the earlier demo spec and the Group 7 full-product spec into one plan with a single rule register. The diagrams are also in `docs/figures/`.
 
@@ -21,7 +21,7 @@ The spec is `docs/VGP_Spec_Sheet_Combined.docx`. It merges the earlier demo spec
 ## How it works
 
 1. **Customer input (S1):** a photo and/or a description, an optional hair texture, plus budget, starting point and radius, and day and time window. The optional **haircut scan (M4)** suggests cuts from a face photo. It never rates looks, and the photo is not saved.
-2. **Attribute extraction (M5, Gemini):** the input becomes the five fields barbers used to label their work (Fade, Top / Style, Texture, Lineup, Beard), in the Haircut Terms only. Vague text gets a clarifying question. Questions about race, ethnicity, gender, age or looks are declined before reaching the model.
+2. **Attribute extraction (M5, Gemini):** the input becomes the five fields barbers used to label their work (Fade, Top / Style, Texture, Lineup, Beard), in the Haircut Terms only. Vague text gets a clarifying question. A request for something other than a haircut (food, nails, a car repair) is refused with a short message in the second person, and no results are shown. Questions about race, ethnicity, gender, age or looks are declined before reaching the model.
 3. **Confirm:** the customer edits any field or clears the ones they don't care about.
 4. **Score (rule):** each haircut gets a 0–1 match per field, weighted Style 40%, Fade 30%, Texture 15%, Lineup 10%, Beard 5%. Blank fields are skipped. Anything under 45% is dropped.
 5. **Filter (M6):** price, distance, an open slot in the time window, and optionally "only my hair type". Filters are never relaxed silently. If nothing passes, the app says how many matches each filter removed and asks which to widen.

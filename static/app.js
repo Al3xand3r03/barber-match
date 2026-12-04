@@ -666,11 +666,12 @@ async function loadDashboard() {
 }
 
 function draftCard(x) {
-  const conf = x.confidence == null ? "not tagged" : `${Math.round(x.confidence * 100)}% confidence`;
+  const conf = x.confidence == null ? "not tagged"
+    : `${Math.round(x.confidence * 100)}% confidence${x.confidence < 0.7 ? " (low: check carefully)" : ""}`;
   return `<form class="draft" data-id="${esc(x.id)}">
     <div class="thumb">${photoBox({ ...x, shop: "" })}</div>
     <div class="stack">
-      <p class="hint">${x.source === "instagram" ? "Imported (needs your approval)" : "Uploaded"} · ${x.tag_source === "model" ? "AI tags" : "tag it yourself"} · ${conf}</p>
+      <p class="hint">${x.source === "instagram" ? "Imported (needs your approval)" : "Uploaded"} · ${x.tag_source === "model" ? "AI-suggested tags: check before publishing" : "tag it yourself"} · ${conf}</p>
       ${FIELDS.map((f) => `<label>${LABELS[f]}<input name="${f}" value="${esc(x[f] || "")}" list="dl-${f}" autocomplete="off"></label>`).join("")}
       <div class="row"><button type="submit">Approve and publish</button><button type="button" class="ghost delete">Delete</button></div>
       <p class="msg" hidden></p>

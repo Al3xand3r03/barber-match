@@ -4,9 +4,11 @@ M1 Profile service: price, service, length, availability (validated).
 M2 Instagram importer (DEMO STAND-IN): the barber picks the photos they authorize; each becomes a
    draft that is never shown until the barber approves it (R-CONS-01). A real connection needs
    Instagram's API and Meta app review, which is future work.
-M3 Post tagger: Gemini labels each uploaded photo with the five fields and a confidence. Below
-   0.7, or with any word outside the Haircut Terms, the post waits for the barber to confirm
-   (R-TAG-02). If Gemini is off or fails, the barber tags by hand.
+M3 Post tagger: Gemini suggests the five fields and a confidence for each uploaded photo. Every
+   post waits as a draft until the barber confirms the tags (R-TAG-02, changed 2026-12-04: in the
+   live TC-TAG-01 run Gemini gave 0.85-0.95 confidence on wrong tags, so a 0.7 threshold let them
+   through). Confidence below 0.7 and words outside the Haircut Terms are flagged on the draft.
+   If Gemini is off or fails, the barber tags by hand.
 """
 import csv
 import io
@@ -106,9 +108,10 @@ def add_posts(conn, barber_id, files, source="upload", caption=None):
         else:
             issue = "Automatic tagging is off (no Gemini key); please tag this cut yourself."
         bad = out_of_vocabulary(tags)
-        needs_review = bool(bad) or confidence is None or confidence < CONFIDENCE_MIN
-        # imported photos are always drafts until approved (R-CONS-01)
-        live = source == "upload" and not needs_review
+        # flags shown on the draft; the barber confirms every post either way (R-TAG-02, R-CONS-01)
+        low_confidence = confidence is None or confidence < CONFIDENCE_MIN
+        needs_review = True
+        live = False
         pid = f"{barber_id}-u{secrets.token_hex(3)}"
         conn.execute(
             "INSERT INTO posts (id, barber_id, photo_url, fade, style, texture, lineup, beard, description, status,"
@@ -118,7 +121,7 @@ def add_posts(conn, barber_id, files, source="upload", caption=None):
         trace.event("tagger", post_id=pid, source=source, tag_source=tag_source, confidence=confidence,
                     out_of_vocabulary=bad, status="live" if live else "draft")
         created.append({**get_post(conn, pid), "issue": issue, "needs_review": needs_review,
-                        "out_of_vocabulary": bad})
+                        "low_confidence": low_confidence, "out_of_vocabulary": bad})
     db.bump_posts()
     return created
 

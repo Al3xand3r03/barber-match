@@ -299,7 +299,7 @@ def test_scan_without_gemini_can_be_skipped(client):
 
 
 # ---------- TC-TAG-01 / R-TAG-02 ----------
-def test_tagger_publishes_confident_tags_and_holds_the_rest(app, client, monkeypatch):
+def test_tagger_holds_every_post_for_barber_approval(app, client, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test")
     login(client, BARBER_USER)
     good = {"usable": True, "fade": "Low taper", "style": "Textured fringe, medium top", "texture": "Wavy / curly",
@@ -312,14 +312,19 @@ def test_tagger_publishes_confident_tags_and_holds_the_rest(app, client, monkeyp
             (io.BytesIO(jpeg((i * 40, 80, 90))), f"cut{i}.jpg", "image/jpeg") for i in range(3)]},
             content_type="multipart/form-data")
     posts = r.get_json()["posts"]
-    assert [p["status"] for p in posts] == ["live", "draft", "draft"]
+    # R-TAG-02: even a 0.92-confidence tag waits for the barber; low confidence and off-vocabulary are flagged
+    assert [p["status"] for p in posts] == ["draft", "draft", "draft"]
+    assert [p["low_confidence"] for p in posts] == [False, True, False]
     assert posts[2]["out_of_vocabulary"] == ["style"]
     assert all(p["tag_source"] == "model" for p in posts)
     prompt = post.call_args_list[0].kwargs["json"]["contents"][0]["parts"][0]["text"]
     assert "Never mention or infer race" in prompt and "ONLY the standard terms" in prompt
-    # the live one is searchable; the drafts are not
-    found = client.post("/api/search", json={"attributes": {f: good[f] for f in ("fade", "style", "texture")}}).get_json()
-    ids = {p["id"] for p in found["feed"]}
+    # drafts are not searchable until the barber approves them
+    query = {"attributes": {f: good[f] for f in ("fade", "style", "texture")}}
+    ids = {p["id"] for p in client.post("/api/search", json=query).get_json()["feed"]}
+    assert not ids & {p["id"] for p in posts}
+    client.patch(f"/api/barber/posts/{posts[0]['id']}", json={"tags": {}, "approve": True})
+    ids = {p["id"] for p in client.post("/api/search", json=query).get_json()["feed"]}
     assert posts[0]["id"] in ids and posts[1]["id"] not in ids
     # the barber confirms (and fixes) the unsure one
     fixed = client.patch(f"/api/barber/posts/{posts[2]['id']}", json={"tags": {"style": "Textured fringe"}, "approve": True})
