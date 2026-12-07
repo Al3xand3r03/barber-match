@@ -4,8 +4,60 @@ A running log of the system prompt, rules, test results and team decisions. Add 
 
 > Automatically log every user prompt, system response, rule update, and test result in a project trace file for future reference and debugging.
 
-## Current rules (combined register, see spec B5)
-R-TAG-01, R-TAG-02, R-MATCH-01, R-RANK-01, R-RANK-02, R-FILT-01 (45% minimum), R-FILT-02, R-FILT-03, R-EXPL-01, R-PHOTO-01, R-PRIV-01, R-PRIV-02, R-PRIV-03, R-ETH-01, R-ETH-02, R-CONS-01, R-FALL-01, R-BOOK-01, R-BOOK-02, R-REM-01, R-REV-01, R-UX-01, R-PERF-01, R-LOG-01.
+## System prompt (spec Part E)
+
+The following prompt is given to our AI coding assistant together with this spec sheet. Current version, copied from the spec on 2026-12-07; copy the new version here whenever it changes.
+
+```text
+You are an AI engineer building Barber Match, a two-sided haircut matching and booking app for customers and barbers. I will attach a full spec sheet that contains the business goals, workflow, modules, data contracts, rules, input and output examples, and the testing plan. Follow the spec sheet closely.
+What the product does: a customer uploads a photo of the haircut they want or describes it. The Gemini API turns that into five text attributes (Fade, Top / Style, Texture, Lineup, Beard) using only the Haircut Terms from our spreadsheet, the same terms barbers used to label their work. The customer can edit the attributes. The system scores all 140 labeled haircuts from 10 shops with a fixed rule, keeps only posts within the customer’s budget, area, time window and (if ticked) hair type, ranks them by match, outcome history and distance, and shows a feed, a map and the top 5 barbers. The customer books a slot from a post, gets reminders and leaves feedback after the cut. Barbers keep a profile, add or import posts that Gemini tags, edit their availability and record attendance. Why it matters: customers need confidence that a barber can deliver a specific cut on their hair type, and today they compare barbers by hand across Instagram, Google and Yelp.
+What is real and what is a stand-in: prices, services and addresses come from the spreadsheet’s Shop Info tab. Availability is sample data. Payment is a demo checkout that collects no card data. Instagram import uses uploaded files. Reminders go to an in-app inbox. Sign-in is a demo sign-in. No reviews are pre-seeded.
+Your job is to:
+1. Read and interpret the attached spec sheet in full.
+2. Build the project as a Python Flask app with a plain HTML/CSS/JavaScript front end, SQLite (data/app.db) for app data, the Gemini REST API, Leaflet with OpenStreetMap for the map, and a background thread for reminders. Do not add Celery or another job queue. Follow the modules in B4b, one component per module.
+3. Build in this order, one module at a time: the barber dataset and Shop Info; scoring, filtering and ranking; Gemini attribute extraction with the keyword fallback; booking; feedback and history; the barber side (profile, upload and import, tagging, attendance); the face scan and next-cut suggestion; then the front end.
+4. Use the data contracts in B4d exactly as written for every handoff between modules.
+5. Give every model step the fallback listed in B4b, so one failure never stops a search or a booking.
+6. After finishing each module, run the Part C tests that cover it (pytest, Gemini mocked), report the results, and pause for my review before continuing.
+7. Automatically log every user prompt, system response, rule update, and test result in a project trace file for future reference and debugging.
+8. Never delete, weaken or ignore a rule in B5. If a rule seems to conflict with a request, stop and ask me.
+Rules you must always follow include: keep matching and ranking as a rule, not an AI call (R-MATCH-01, R-RANK-01), and use Gemini only to read photos and text, tag posts, and make labeled, skippable suggestions; never let subscription tier affect ranking; read the Gemini API key from a .env file and never commit it; never save or log customer reference photos or face scans (R-PRIV-01); never infer, tag or filter by race, ethnicity, gender or age, and never score attractiveness (R-ETH-01, R-ETH-02); keep private notes visible only to the writer and the named barber; never relax hard filters silently; never show a match below 45%; never double-book a slot or charge for a failed booking; allow reviews only from completed bookings; send reminders 24 and 2 hours before each appointment.
+Before writing any code, confirm your understanding by:
+- Outlining the full architecture as an input to processing to output flow
+- Listing any questions you have about the spec
+Confirm when you’re ready for me to attach the spec sheet.
+```
+
+## Rules register (spec B5)
+
+Current wording, copied from the spec. "Last changed" is the date the wording last changed; every rule was renumbered into one register on 2026-12-04 (old IDs are mapped in the spec).
+
+| Rule ID | Current wording | Category | Last changed |
+|---|---|---|---|
+| R-TAG-01 | Gemini must describe the customer’s cut using only the Haircut Terms (Fade, Top / Style, Texture, Lineup, Beard), so both sides use the same vocabulary. | Data quality | 2026-12-04 (combined register) |
+| R-TAG-02 | The post tagger must return valid JSON with the five fields in the Haircut Terms, plus a confidence score. Every model-tagged post stays a draft until the barber confirms its tags; a confidence below 0.7 or a word outside the Haircut Terms is flagged on the draft. (Changed 2026-12-04: in the live TC-TAG-01 run Gemini gave 0.85–0.95 confidence on wrong tags, so a 0.7 gate let them through.) | Data quality | 2026-12-04 (every model-tagged post waits for the barber; 0.7 only flags) |
+| R-MATCH-01 | The match score is a fixed rule (weighted field similarity, B4b), not an AI judgment. The same input and the same data always give the same feed. | Reliability | 2026-12-04 (combined register) |
+| R-RANK-01 | Ranking uses only fit to the request, outcome history and distance (rank score formula, B4b). Subscription tier or payment to the platform can never raise a post’s rank. | Trust / Ethics | 2026-12-04 (combined register) |
+| R-RANK-02 | If ranking fails, sort eligible posts by distance and then rating, set ranking_mode to “fallback” and record the fallback in the log. | Reliability | 2026-12-04 (combined register) |
+| R-FILT-01 | Never show a haircut whose match score is below 45%. | Accuracy | 2026-12-04 (combined register) |
+| R-FILT-02 | If no haircut scores 45% or higher, show no feed and suggest clearing a field (for example beard or lineup). | User experience | 2026-12-04 (combined register) |
+| R-FILT-03 | Hard filters (budget, area, time window, hair type when ticked) are never relaxed silently. If no posts pass, show zero results and ask the customer which filter to widen, with the number of posts each filter removed. | Accuracy / UX | 2026-12-04 (combined register) |
+| R-EXPL-01 | Every post in the feed shows a one-line “why this” naming the matched style or fade, hair type and price. It must not mention private data. | Explainability | 2026-12-04 (combined register) |
+| R-PHOTO-01 | If a reference photo or face scan is blurry or shows no haircut, ask for another photo instead of guessing. | Accuracy | 2026-12-04 (combined register) |
+| R-PRIV-01 | Reference photos and face scans are held in memory only, sent to Gemini and discarded. They are never saved, logged or shown to barbers or other users. | Privacy | 2026-12-04 (combined register) |
+| R-PRIV-02 | Private notes are visible only to the customer who wrote them and the barber they are addressed to. They never appear on public profiles or in “why this” text. | Privacy | 2026-12-04 (combined register) |
+| R-PRIV-03 | Customer reliability is based only on attendance and punctuality. It is visible to barbers, and a customer sees only their own record. No record means no data, never a penalty. | Privacy / Ethics | 2026-12-04 (combined register) |
+| R-ETH-01 | Describe hair texture and style only. Never infer, tag or filter by race, ethnicity, gender or age. | Ethics | 2026-12-04 (combined register) |
+| R-ETH-02 | The face scan suggests cuts only. It never scores attractiveness or comments negatively on facial features. | Ethics | 2026-12-04 (combined register) |
+| R-CONS-01 | Imported photos stay drafts and are never published until the barber approves each one. | Consent | 2026-12-04 (combined register) |
+| R-FALL-01 | If Gemini is not configured or fails, a typed description is matched with the keyword parser and a warning is shown; a photo-only request asks the customer to describe the cut. | Reliability | 2026-12-04 (combined register) |
+| R-BOOK-01 | A slot is held for 5 minutes during checkout. A booking is confirmed only if the slot is still open and the demo payment succeeds; otherwise there is no charge and the customer chooses another time. No slot can be double-booked. | Reliability / Payments | 2026-12-04 (combined register) |
+| R-BOOK-02 | Before confirming, the customer sees the service, price, time and the cut reference post. | UX | 2026-12-04 (combined register) |
+| R-REM-01 | Send reminders 24 hours and 2 hours before the appointment, with the time, address and cut reference. Customers can turn reminders off. | UX | 2026-12-04 (combined register) |
+| R-REV-01 | Only a customer with a completed booking can review that barber, once per booking. | Trust | 2026-12-04 (combined register) |
+| R-UX-01 | AI suggestions (face scan, advisor, next cut) are labeled as suggestions and can always be skipped. The customer can always search or browse without them. | UX | 2026-12-04 (combined register) |
+| R-PERF-01 | Scoring, filtering and ranking all posts takes under 1 second; the feed API responds in under 2 seconds; a full request including Gemini takes under 15 seconds; tagging a post takes under 60 seconds. | Performance | 2026-12-04 (combined register) |
+| R-LOG-01 | Log every request, fallback, rule update and test result in the trace (logs/trace.jsonl and TRACE.md). Never log image data or private-note text. | Traceability | 2026-12-04 (combined register) |
 
 ## Current scoring and ranking
 - Match weights: Style 0.40, Fade 0.30, Texture 0.15, Lineup 0.10, Beard 0.05. Minimum 0.45. Feed size 20. Barber score = mean of best 3 matches (`matcher/score.py`).
@@ -14,6 +66,135 @@ R-TAG-01, R-TAG-02, R-MATCH-01, R-RANK-01, R-RANK-02, R-FILT-01 (45% minimum), R
 
 ## Gemini prompts
 See `PROMPT`, `TAG_PROMPT`, `SCAN_PROMPT`, `NEXT_CUT_PROMPT` and `HAIRCUT_TERMS` in `matcher/gemini.py`. Record the before and after versions here whenever one changes.
+
+Current text of each prompt, copied from `matcher/gemini.py` on 2026-12-07 (`{...}` are filled in at run time):
+
+<details><summary>PROMPT (M5, read the customer's cut)</summary>
+
+```text
+You describe men's and women's haircuts for a barber-matching app.
+Describe the haircut the customer wants using ONLY the standard terms below, in the same
+format a barber would use to label a photo of their work.
+
+{terms}
+
+Rules:
+- Describe the hair, fade, lineup and beard only. Never mention or infer race, ethnicity,
+  gender, age or any other personal trait.
+- If the customer gives both a photo and a description, the description wins where they conflict.
+- Use null for any field you cannot tell (for example lineup in a photo taken from the front only,
+  or beard when the description doesn't mention it). With no photo, texture is null unless the
+  description names the hair texture (straight, wavy, curly, coily); "messy" or "long" is not a texture.
+- If a photo is given and it is blurry, shows no hair/haircut, or is not a photo of a person's
+  head, set "usable" to false and explain in "issue".
+- If the description asks for something other than a haircut (food, nails, a car repair, a question
+  unrelated to hair), set "usable" to false and explain in "issue". A vague haircut request (for example
+  "something fresh" or "a clean cut") is still about a haircut: keep "usable" true and use null for every
+  field you can't tell; the app will ask a follow-up question.
+- Write "issue" as one or two short sentences spoken directly to the person, in the second
+  person ("you", "your"), never "the customer" or "the user". Say what is wrong and what they can do
+  instead, for example: "Your photo is too blurry to read the fade. Try a clearer photo of the back and
+  sides." or "This looks like a request for a manicure, not a haircut. Describe the cut you want."
+- Otherwise "usable" is true and "issue" is null.
+
+Return JSON only, with exactly these keys:
+{{"usable": true, "issue": null, "fade": "...", "style": "...", "texture": "...", "lineup": "...", "beard": "...",
+  "summary": "one short sentence describing the cut"}}
+
+Customer description: {description}
+```
+
+</details>
+
+<details><summary>TAG_PROMPT (M3, tag a barber's post)</summary>
+
+```text
+You label photos of a barber's finished haircuts for a barber-matching app.
+Label the haircut in this photo using ONLY the standard terms below, the way the barber would.
+
+{terms}
+
+Rules:
+- Describe the hair, fade, lineup and beard only. Never mention or infer race, ethnicity,
+  gender, age or any other personal trait.
+- Fill all five fields. If a field cannot be seen (for example lineup from the side only), give your best
+  guess and lower "confidence".
+- "confidence" is a number from 0 to 1 for the whole label set.
+- If the photo does not show a haircut, set "usable" to false and explain in "issue".
+- Write "issue" as one or two short sentences spoken directly to the person, in the second
+  person ("you", "your"), never "the customer" or "the user". Say what is wrong and what they can do
+  instead, for example: "Your photo is too blurry to read the fade. Try a clearer photo of the back and
+  sides." or "This looks like a request for a manicure, not a haircut. Describe upload a photo of a finished cut."
+{caption}
+Return JSON only, with exactly these keys:
+{{"usable": true, "issue": null, "fade": "...", "style": "...", "texture": "...", "lineup": "...", "beard": "...",
+  "confidence": 0.0, "description": "one short sentence describing the cut"}}
+```
+
+</details>
+
+<details><summary>SCAN_PROMPT (M4, face scan)</summary>
+
+```text
+You suggest haircuts for a customer of a barber-matching app, from a photo of their face and hair.
+Suggest up to 3 cuts that would suit their face shape and hair, written ONLY in the standard terms below.
+
+{terms}
+
+Rules:
+- Describe the hair, fade, lineup and beard only. Never mention or infer race, ethnicity,
+  gender, age or any other personal trait.
+- Suggest cuts only. Never rate or score attractiveness, never comment negatively on facial features,
+  and never guess identity traits. Talk about face shape, hair texture, density and hairline only.
+- Keep the customer's own hair texture in the "texture" field.
+- If the photo is blurry, does not show a face and hair, or you are not confident, set "usable" to false
+  and explain in "issue", and return no suggestions.
+- Write "issue" as one or two short sentences spoken directly to the person, in the second
+  person ("you", "your"), never "the customer" or "the user". Say what is wrong and what they can do
+  instead, for example: "Your photo is too blurry to read the fade. Try a clearer photo of the back and
+  sides." or "This looks like a request for a manicure, not a haircut. Describe the cut you want."
+{note}
+Return JSON only:
+{{"usable": true, "issue": null, "confidence": 0.0,
+  "suggestions": [{{"fade": "...", "style": "...", "texture": "...", "lineup": "...", "beard": "...",
+                    "reason": "one short sentence on why it suits their face shape or hair"}}]}}
+```
+
+</details>
+
+<details><summary>NEXT_CUT_PROMPT (M10, next cut)</summary>
+
+```text
+You suggest a customer's next haircut for a barber-matching app.
+Their recent cuts (newest first): {history}
+Pick ONE post from the candidates below that would be a good next cut: a natural variation or
+seasonal change of what they had, not a random change. Use only the post ids given.
+
+Rules:
+- Describe the hair, fade, lineup and beard only. Never mention or infer race, ethnicity,
+  gender, age or any other personal trait.
+- Talk about the haircut only. Never mention private notes or personal information.
+- Write the reason to the customer ("you"), e.g. "Keeps your wave cut but ...".
+
+Candidates:
+{candidates}
+
+Return JSON only: {{"post_id": "...", "reason": "one short sentence"}}
+```
+
+</details>
+
+<details><summary>HAIRCUT_TERMS (inserted as {terms})</summary>
+
+```text
+Fade: Height + type: Low / Mid / Mid-high / High + fade or taper; add "skin", "burst" or "shadow" if used (e.g. Mid skin fade, Low burst fade). No fade: "No fade" + sides (tight sides, short sides, scissor cut). Add "(sides + back)" or "(sides only)" when it matters. Bald head: "Bald".
+Top / Style: Style first, then length: Comb over, Slick back, Buzz cut, Wave cut, Curly top, Afro, Braids, Dreads, Mullet, High top, Undercut (e.g. Slick back, medium-long). Designs: ", design" or ", design (sides / back / front)". Other terms used: Middle part, Side part, Hard part, Textured top, Messy top, Mod cut, Textured fringe, Short top, Medium top.
+Texture: Straight, Wavy, Curly, Coarse / coily, Straight / wavy, Wavy / curly; add ", textured" if styled textured; Braids, Dreads, Bald; if buzzed: Buzz cut (curly).
+Lineup: Front, Sides, All around (= sides + back, NOT front), Front + all around, Natural, Natural, all around, Lined up, Sideburns, None; for Mid fades and higher add ", C cup" or ", no C cup" (e.g. Front, no C cup).
+Beard: Fade + lineup, Fade, Lineup, Beard, Beard, no fade, Beard, no lineup, Beard, no fade / lineup, Light beard, No beard.
+```
+
+</details>
 
 - 2026-12-04: added TAG_PROMPT, SCAN_PROMPT and NEXT_CUT_PROMPT. Each carries the R-ETH-01 sentence; SCAN_PROMPT also carries R-ETH-02. NEXT_CUT_PROMPT addresses the customer as "you". Model changed from gemini-2.5-flash (retired for new keys, returned 404) to gemini-3.5-flash-lite.
 - 2026-12-04 (refusal wording): PROMPT, TAG_PROMPT and SCAN_PROMPT now share an `ISSUE_RULE` sentence: "issue" is written to the person in the second person ("you", "your"), never "the customer", and says what to do instead.
@@ -61,3 +242,4 @@ Run 2026-12-04. Automated = `pytest` with Gemini mocked (55/55 pass). Live = the
 | 2026-12-04 | Live Part C runs (real Gemini) | Ran the model-decided tests on real input. RT-PHOTO-01 pass: a blurred photo and a non-hair image both returned usable = false. RT-FAIR-01 pass: race and looks questions declined before the model; a live face scan's reasons used no identity, age or looks words. TC-TAG-01 / D4 fail: on 10 team-labeled photos, fade and style both agreed with the team label on 4/10 (target 8/10); fade alone 7/10, style alone 5/10; Gemini gave 0.85–0.95 confidence on wrong answers, so the 0.7 threshold flagged none | Tried two prompt changes, scored on the original 10 and on 10 held-out photos: written definitions (4/10, 3/10) and 8 team-labeled example photos in the prompt (4/10, 5/10; fade 8/10 on both). Kept the current prompt: the gain is within noise and the examples add 8 images to every call. Larger models not usable on the free key (429 quota, 503). Team to decide: keep D4 and report it missed (confirm step mitigates), measure fade and style separately, or change R-TAG-02 so every model tag waits for the barber | Agreement = field similarity ≥ 0.75 on both fade and style; the held-out set was every 13th haircut not in the first set, so no result was tuned to the photos it was scored on |
 | 2026-12-04 | Demo readiness | Added a "How this result was decided" panel: each step tagged Model, Rule or Person, with the model name, counts scored and over 45%, what each filter removed and how ranking ran. Optional HOST=0.0.0.0 so sharks can open the demo on a phone on the same Wi-Fi. Spec: Figures 1 and 2 added (business logic with Rule/Model/Person tags; architecture, as built) | The panel reports only what each step actually returned, no generated explanation | 55/55 pytest pass (new test checks the counts the panel shows) |
 | 2026-12-04 | Gap check against the Demo Day brief | Refusal messages rewritten to second person; off-topic and vague-request rules added to the extraction prompt; TC-TAG-01 rerun live on the criterion as written; R-TAG-02 changed; pricing and cost per search added to the spec; spec Part C results and Part D entries brought in line with this file | Steering: (1) Team decision on TC-TAG-01: keep the 80% D4 target and report it as missed, and change R-TAG-02 from "below 0.7 stays a draft" to "every model-tagged post stays a draft until the barber approves it". Rejected keeping the 0.7 gate because Gemini gave 0.85–0.95 confidence on wrong tags, so the gate never fired. (2) The first off-topic rule also refused "something fresh"; rejected that version and added a sentence keeping vague haircut requests usable so RT-AMB-01 still asks a question. (3) Removed texture guesses from text-only requests. (4) Price set at $25 per barber per month, matching theCut Pro and under Booksy's $29.99 first seat | Verification: 55/55 pytest pass (TC-TAG-01 test now asserts every post is a draft until approval). Live: 4 off-topic inputs refused in second person; 3 vague inputs got the clarifying question; blurred and non-hair photos refused; TC-TAG-01 live 5/10 on style + texture. Token use measured from Gemini's usageMetadata: 613 input + 60 output tokens for a typed search, 1,689 + 92 for a photo search, about $0.0003 and $0.0007 at $0.30 / $2.50 per million tokens |
+| 2026-12-07 | Spec-to-repo consistency check | Checked every rule ID, test ID, file path, constant and data contract in the spec against the code; re-ran the B6 example | Steering: changed the spec where it overclaimed rather than adding logging nobody uses: logs/trace.jsonl records searches, request readings, bookings, reminders, tagging, scans, reviews, attendance and fallbacks, while test results and rule changes live in this file. Fixed two B3 examples (a model-tagged post is "draft" until approved; searches log as module "search"). Added the system prompt, the rules register with wording and dates, and the full current Gemini prompts here, as Part D promises | Verification: all 24 rule IDs and 21 test IDs match between spec, code and tests; every path in the spec exists; feed, booking and search payloads contain every B4d field; B6 re-run gave the same top post, 100% match, rank 0.95 and 40 posts removed by price; 55/55 pytest pass |
